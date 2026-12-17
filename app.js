@@ -64,20 +64,20 @@ function pickFiles(multiple) {
 const box = (x, y, w, h, cls = '', inner = '', extra = '') => `<div class="abs ${cls}" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%;${extra}">${inner}</div>`;
 const circ = (cx, cy, r, cls = '', inner = '', extra = '') => { const hp = 2 * r * R; return box(cx - r, cy - hp / 2, 2 * r, hp, cls, inner, extra); };
 const act = (name, data = '') => `data-act="${name}" ${data}`;
-const back = (to = 'home') => box(3.2, 2.8, 10.5, 4.9, 'hit', '', '') .replace('class="abs hit"', `class="abs hit" ${act('back', `data-to="${to}"`)}`);
+const back = (to = 'home', m = '') => box(3.2, 2.8, 10.5, 4.9, 'hit', '', '') .replace('class="abs hit"', `class="abs hit" ${act('back', `data-to="${to}" data-m="${m}"`)}`);
 const plate = (p, t) => box(p[0], p[1], p[2], p[3], 'c plate', t);
 const sealBtn = (s, label, on, a, id = 'seal') =>
-  circ(s[0], s[1], s[2], `c lbl ${on ? 'hit' : ''}`, label, '').replace('class="abs', `id="${id}" ${act(a)} class="abs`) +
+  circ(s[0], s[1], s[2], `c lbl ${on ? 'hit' : ''}`, label, 'font-size:4.7cqw').replace('class="abs', `id="${id}" ${act(a)} class="abs`) +
   circ(s[0], s[1], s[2] + 1.5, 'dim', '', on ? 'opacity:0' : '').replace('class="abs', `id="${id}dim" class="abs`);
 const tbox = (p, t, extra = '') => box(p[0], p[1], p[2], p[3], 'c tbox', `<div id="tb">${t}</div>`, extra);
 
 const LAY = {
-  base: { bg: 'bg-base', plate: [17, 7.8, 66, 9.5], panel: [9, 23.5, 82, 33], tbox: [9, 59.5, 82, 17], seal: [49, 86.5, 17] },
-  m1: { bg: 'bg-m1', plate: [14, 10.8, 67, 8.6], tbox: [13, 66, 72, 14], seal: [48, 88, 14] },
-  m2: { bg: 'bg-m2', plate: [20, 7.6, 60, 10], panel: [9, 23, 82, 34], tbox: [9, 60, 82, 17], seal: [49, 86.8, 17] },
-  m3: { bg: 'bg-m3', plate: [21, 7.4, 59, 9], tbox: [9, 58.6, 81, 16], seal: [54, 86.8, 17] },
-  m4: { bg: 'bg-m4', plate: [20, 7.6, 60, 10], tbox: [9, 60, 82, 17], seal: [49, 86.8, 17] },
-  m5: { bg: 'bg-m5', plate: [20, 7.6, 60, 10], tbox: [9, 60, 82, 17], seal: [49, 86.8, 17] },
+  base: { bg: 'bg-base', plate: [17, 7.8, 66, 9.5], panel: [9, 23.5, 82, 33], tbox: [9, 59.5, 82, 17], seal: [49.3, 85.4, 14] },
+  m1: { bg: 'bg-m1', plate: [16.1, 10.8, 67, 8.6], tbox: [13, 66, 72, 14], seal: [49.4, 88.3, 13] },
+  m2: { bg: 'bg-m2', plate: [20, 7.6, 60, 10], panel: [9, 23, 82, 34], tbox: [9, 60, 82, 17], seal: [49.2, 85.6, 14] },
+  m3: { bg: 'bg-m3', plate: [21, 7.4, 59, 9], tbox: [9, 58.6, 81, 16], seal: [49.3, 85.6, 14] },
+  m4: { bg: 'bg-m4', plate: [20, 7.6, 60, 10], tbox: [9, 60, 82, 17], seal: [48.8, 85.8, 14] },
+  m5: { bg: 'bg-m5', plate: [20, 7.6, 60, 10], tbox: [9, 60, 82, 17], seal: [49.5, 85.7, 14] },
 };
 
 /* ---------- ミッションの中身 ---------- */
@@ -106,6 +106,16 @@ const MI = {
   7: { lay: 'base', title: 'ミッション M7', text: 'ダイヤルを回して、\nハッピーバースデーを正しいテンポに合わせよう！', ask: 'まず「音を出す」を押してね', exp: 'ダイヤルを回すと、曲のテンポが変わるよ。ちょうどいいところで止めてね。\n(静かな場所で。マナーモードはオフにしてね)', photo: '静かな場所で、2人で1枚', one: 'ちょうどいいテンポで、一緒に歩こう' },
   8: { lay: 'base', title: 'ミッション M8', text: 'トレイが開いた！\n中のチャレンジを2人でやってみよう！', ask: 'トレイをタップしてね\n(ともき → まりん の順)', exp: 'トレイから出たチャレンジを、2人でやってみよう。', photo: 'チャレンジのあとに、2人で1枚', one: 'ふたりでやれば、なんでも特別' },
   9: { lay: 'base', title: 'ミッション M9', text: '次は何をしよう？\nゆっくり音楽を聴いてみようか。', ask: 'ジュークボックスをタップしてね', exp: '', photo: 'ビルの入口で、2人で1枚', one: '音楽は、ここからはじまる' },
+};
+const EXPTXT = {
+  1: '誕生日デートスタート！\nまずは行く場所を\n決めよう！\n\nルーレットで行き先が\n決まったよ。\nさあ、出発しよう！',
+  2: 'お昼は何を\n食べようかな？\n\n今日のお昼ごはんが\n決まったよ。\n食べ終わったら、\nカウンターで2人で1枚。',
+  3: 'お腹がいっぱいに\nなったね！\n\n引いた色のものを、\n2人でそれぞれ9枚ずつ\n撮りためよう。\n9枚そろったら、\n最後に見つけたものの前で、\n2人で1枚。\n今日1日でクリアすればOK！',
+  4: '今日はお祭りが\nあるみたいだね。\n次のルールに従って\nプレゼントしあおう！\n\nあみだで決まった予算で、\n相手のために\n1つ選んで買おう。',
+  5: '次は、サイコロだよ！\n\n出た目のポーズで、\n2人で撮ろう！',
+  6: 'そろそろ一休み。\nガチャを回して、\n相手の飲み物を\n選んであげよう！\n\nキッチンカーで、\n条件に合う飲み物を、\n相手のために選ぼう。',
+  7: 'ダイヤルを回して、\nハッピーバースデーを\n正しいテンポに\n合わせよう！\n\nちょうどいいところで\n止めてね。\n(静かな場所で。\nマナーモードはオフにしてね)',
+  8: 'トレイが開いた！\n\n出てきたチャレンジを、\n2人でやってみよう。',
 };
 const CLEAR_LABEL = 'クリア';
 
@@ -152,14 +162,21 @@ function fitAll() {
 }
 let fitQ = 0;
 new MutationObserver(() => { cancelAnimationFrame(fitQ); fitQ = requestAnimationFrame(fitAll); }).observe(stage, { childList: true, subtree: true, characterData: true });
-addEventListener('resize', fitAll);
+function fitStage() {
+  const w = innerWidth, h = innerHeight, r = h / w, base = 1846 / 852;
+  /* 縦横比が近い画面(iPhone 17 など)は画面いっぱいに。大きく違う画面は比率をたもつ */
+  if (Math.abs(r - base) / base < 0.07) { stage.style.width = w + 'px'; stage.style.height = h + 'px'; }
+  else { stage.style.width = Math.min(w, h / base) + 'px'; stage.style.height = Math.min(h, w * base) + 'px'; }
+  fitAll();
+}
+addEventListener('resize', fitStage); addEventListener('orientationchange', () => setTimeout(fitStage, 250));
 function render() {
   const v = VIEWS[view.name](view);
   stage.style.backgroundImage = `url(assets/${v.bg}.webp)`;
   stage.innerHTML = v.html;
   stage.scrollTop = 0;
   if (v.after) { const c = v.after(); cleanup = typeof c === 'function' ? c : null; }
-  fitAll(); hydrate();
+  fitStage(); hydrate();
 }
 function toast(t, ms = 2600) {
   const d = document.createElement('div'); d.className = 'toast'; d.textContent = t; stage.appendChild(d); setTimeout(() => d.remove(), ms);
@@ -185,14 +202,14 @@ VIEWS.home = () => {
   return {
     bg: 'bg-home',
     html: box(22, 20, 56, 11, 'hit', '', '').replace('class="abs hit"', `id="title" class="abs hit" ${act('title')}`) +
-      circ(46, 78, 16, 'c lbl hit', started ? 'つづきから' : '旅に出る', '').replace('class="abs', `${act('start')} class="abs`) +
+      circ(48.4, 79.9, 13, 'c lbl hit', started ? 'つづきから' : '旅に出る', 'font-size:5.2cqw').replace('class="abs', `data-mw=".8" ${act('start')} class="abs`) +
       box(30, 91.3, 36, 4.8, 'c pill hit', '手帳を見る', '').replace('class="abs', `${act('book')} class="abs`),
   };
 };
 
 VIEWS.draw = ({ m }) => {
   const C = MI[m], L = LAY[C.lay], d = S.draw[m];
-  let h = back() + plate(L.plate, C.title);
+  let h = back('home') + plate(L.plate, C.title);
   h += d ? doneCard(m, L) : MECH[m].html(L);
   h += tbox(L.tbox, d ? resultText(m) : C.ask);
   h += sealBtn(L.seal, '次へ', !!d, 'nextdraw');
@@ -218,14 +235,14 @@ VIEWS.exp = ({ m }) => {
     body = 'ジャズに決まりました。\n\n今日のボーナスステージへ、\nご案内します。\n\n丸の内\nコットンクラブ';
     slot = '開場 15:30\n開演 16:30';
     btn = '向かう';
-  } else { body = (m === 3 ? 'お腹がいっぱいになったね！' : C.text) + '\n\n' + C.exp; slot = resultText(m); btn = C.btn || '撮りにいく'; }
+  } else { body = EXPTXT[m]; slot = resultText(m); btn = C.btn || '撮りにいく'; }
   const f = '';
   return {
     bg: 'bg-exp',
-    html: back() + plate([20, 7.6, 60, 10], title) +
-      box(17, 24.5, 66, 34, 'c body', `<div style="${f}">${body}</div>`).replace('class="abs', 'data-mw=".98" data-mh=".98" class="abs') +
+    html: back('draw', m) + plate([20, 7.6, 60, 10], title) +
+      box(17, 25, 66, 32, 'c body', `<div style="font-size:4.4cqw">${body}</div>`).replace('class="abs', 'data-mw=".98" data-mh=".98" class="abs') +
       box(21, 65.2, 62, 14.5, 'c body', `<div style="line-height:1.55">${slot}</div>`) +
-      box(12, 85, 67, 8.5, 'c pill hit', btn, '').replace('class="abs', `${act('expgo')} class="abs`),
+      box(12.3, 85.4, 66.4, 8.1, 'c pill hit ghost', btn, '').replace('class="abs', `${act('expgo')} class="abs`),
   };
 };
 
@@ -234,7 +251,7 @@ VIEWS.photo = ({ m, hunt }) => {
   const key = 'm' + m;
   return {
     bg: 'bg-base',
-    html: back(hunt ? 'hunt' : 'home') + plate(L.plate, '2人で1枚、撮ってね') +
+    html: (hunt ? back('hunt') : back('exp', m)) + plate(L.plate, '2人で1枚、撮ってね') +
       box(13, 25.5, 74, 31, 'photo c', `<div class="ph-empty">ここに写真が入るよ</div>`, '').replace('class="abs', `id="ph" data-photo="${key}" class="abs`) +
       box(9, 59.5, 82, 17, 'c tbox', `<div>${C.photo}</div>`, 'padding-bottom:9%').replace('class="abs', 'data-mh=".36" class="abs') +
       box(24, 69.6, 52, 5.4, 'c pill hit', '写真を選ぶ(撮る)', '').replace('class="abs', `${act('pickphoto')} class="abs`) +
@@ -251,12 +268,12 @@ VIEWS.result = ({ m }) => {
     html: back('book') + box(24, 8.2, 52, 6.4, 'c plate mahog', `カード${m}を手に入れた`) +
       box(29, 18.5, 43.5, 27.5, 'photo', '', 'transform:rotate(-2.5deg)').replace('class="abs', `data-photo="m${m}" class="abs`) +
       box(10, 60, 80, 9, 'c body', `<div style="font-size:3.9cqw;line-height:1.4">${C.one}</div>`) +
-      box(7, 75.5, 29, 8.5, 'c pill hit', '手帳を見る', '').replace('class="abs', `${act('book')} class="abs`) +
-      circ(58, 80, 12, 'c lbl hit glow', '次へ', '').replace('class="abs', `${act('nextresult', `data-m="${m}"`)} class="abs`),
+      box(7.1, 75.9, 29, 8.2, 'c pill hit ghost', '手帳を見る', '').replace('class="abs', `${act('book')} class="abs`) +
+      circ(63.2, 79.9, 11, 'c lbl hit glow', '次へ', 'font-size:4.7cqw').replace('class="abs', `${act('nextresult', `data-m="${m}"`)} class="abs`),
   };
 };
 
-const BOOKC = [27, 52, 77], BOOKR = [36, 50.5, 65];
+const BOOKC = [26.8, 50.6, 74.4], BOOKR = [35.8, 50.9, 66.0];
 VIEWS.book = () => {
   let h = back('home') + plate([18, 7.4, 65, 10.5], '手帳');
   for (let i = 0; i < 9; i++) {
@@ -266,15 +283,15 @@ VIEWS.book = () => {
     if (cl) ex = 'border:1.5px solid #c9993a;border-radius:1.6cqw;';
     else if (m === 3 && S.huntOn) inner = `<span style="font-size:3cqw;color:#7a4f12;line-height:1.3;text-align:center">色さがし<br>${S.hunt[0].length + S.hunt[1].length}/18</span>`;
     else inner = `<span style="font-size:6.5cqw;color:rgba(110,70,20,.45)">${m}</span>`;
-    h += box(cx - 10, cy - 6.7, 20, 13.4, `c thumb ${cl || (m === 3 && S.huntOn) ? 'hit' : ''}`, inner, ex + (cl ? '' : 'background:none;border:none;'))
+    h += box(cx - 9.3, cy - 6.1, 18.6, 12.2, `c thumb ${cl || (m === 3 && S.huntOn) ? 'hit' : ''}`, inner, ex + (cl ? '' : 'background:none;border:none;'))
       .replace('class="abs', `${cl ? `data-photo="m${m}" ` : ''}${act('card', `data-m="${m}"`)} class="abs`);
   }
   const all = clearedCount() === 9;
-  if (all) h += box(14, 83, 72, 6.5, 'c pill hit glow', 'ゴールを見る', '').replace('class="abs', `${act('goal')} class="abs`);
-  else {
-    h += box(10, 83, 38, 6, 'c pill hit', 'つづき', '').replace('class="abs', `${act('start')} class="abs`);
-    if (S.huntOn && !S.cleared[3]) h += box(52, 83, 38, 6, 'c pill hit', '色さがし', '').replace('class="abs', `${act('hunt')} class="abs`);
-  }
+  if (all) h += box(22, 83.2, 56, 6.2, 'c pill hit glow', 'ゴールを見る', '').replace('class="abs', `${act('goal')} class="abs`);
+  else if (S.huntOn && !S.cleared[3]) {
+    h += box(12, 83.2, 36, 6.2, 'c pill hit', 'つづき', '').replace('class="abs', `${act('start')} class="abs`);
+    h += box(52, 83.2, 36, 6.2, 'c pill hit', '色さがし', '').replace('class="abs', `${act('hunt')} class="abs`);
+  } else h += box(28, 83.2, 44, 6.2, 'c pill hit', 'つづき', '').replace('class="abs', `${act('start')} class="abs`);
   return { bg: 'bg-book', html: h };
 };
 
@@ -286,7 +303,7 @@ VIEWS.goal = () => {
       .replace('class="abs', `data-photo="m${i + 1}" ${act('card', `data-m="${i + 1}"`)} class="abs`);
   }
   h += box(9, 60, 82, 10, 'c body', '<div style="font-size:4.2cqw;line-height:1.6">生まれてきてくれてありがとう\n君が宝物だよ</div>');
-  h += circ(49, 83, 12, 'c lbl', '誕生日\nおめでとう', '').replace('class="abs', 'data-mw=".8" data-mh=".6" class="abs');
+  h += circ(49.5, 82.6, 12, 'c lbl', '誕生日\nおめでとう', '').replace('class="abs', 'data-mw=".8" data-mh=".6" class="abs');
   h += box(27, 90.5, 46, 4.8, 'c pill hit', '手帳にもどる', '').replace('class="abs', `${act('book')} class="abs`);
   return { bg: 'bg-goal', html: h };
 };
@@ -314,12 +331,12 @@ VIEWS.hunt = () => {
 const MECH = {};
 
 /* M1 ルーレット */
+const AREAS8 = ['鎌倉', '恵比寿', '大宮', '大手町', '秩父', '野方', '横浜', '上野'];
 MECH[1] = {
   html: () => {
-    const labels = AREAS.map((a, i) => `<div style="position:absolute;inset:0;transform:rotate(${i * 60}deg)"><div class="tag" style="position:absolute;left:50%;top:13%;transform:translateX(-50%);font-size:3.3cqw">${a}</div></div>`).join('');
-    return box(7.5, 24.6, 81, 0, '', `<div id="wheel" style="position:relative;width:100%;aspect-ratio:1;border-radius:50%;background:url(assets/wheel.webp) center/100% 100% no-repeat">${labels}</div>`, 'height:auto') +
-      box(46.4, 21.3, 3.6, 3, '', '<div style="width:0;height:0;border-left:2.6cqw solid transparent;border-right:2.6cqw solid transparent;border-top:4.6cqw solid #f5c94d;filter:drop-shadow(0 1px 1px #3a1608);margin-left:-1.3cqw"></div>', 'height:auto;z-index:3') +
-      box(10, 25, 76, 36, 'hit', '', 'z-index:4').replace('class="abs', `id="wtap" class="abs`);
+    const labels = AREAS8.map((a, i) => `<div style="position:absolute;inset:0;transform:rotate(${i * 45}deg)"><div class="tag" style="position:absolute;left:50%;top:15%;transform:translateX(-50%);font-size:3.2cqw">${a}</div></div>`).join('');
+    return box(14.9, 26.65, 70, 0, '', `<div id="wheel" style="position:relative;width:100%;aspect-ratio:1;border-radius:50%;background:url(assets/wheel.webp) center/100% 100% no-repeat">${labels}</div>`, 'height:auto') +
+      box(12, 25, 76, 36, 'hit', '', 'z-index:4').replace('class="abs', `id="wtap" class="abs`);
   },
   after: () => {
     const w = $('#wheel'); let st = 'idle', a = 0, raf, last;
@@ -330,7 +347,7 @@ MECH[1] = {
       else if (st === 'spin') {
         st = 'stop';
         const a0 = a % 360; const base = a - a0;
-        const AF = base + 360 * 3 + 180; // 『大手町』(3番目=180°)が上に来る
+        const AF = base + 360 * 3 + 225; // 『大手町』(4番目=135°)が上に来る
         const t0 = performance.now(), D = 3000;
         const step = (t) => { const p = Math.min(1, (t - t0) / D); const e = 1 - Math.pow(1 - p, 3); set(a0 + base + (AF - a0 - base) * e); if (p < 1) raf = requestAnimationFrame(step); else { st = 'done'; finishDraw(1, { v: '大手町' }); } };
         raf = requestAnimationFrame(step);
@@ -345,11 +362,11 @@ MECH[2] = {
   html: () => {
     const names = shuffle(['お寿司', 'すき焼き', '鰻']);
     window.__m2 = names;
-    let h = box(9.5, 24.5, 81, 29, '', '', 'background:rgba(36,18,8,.5);border:2px solid #b98626;border-radius:3cqw;box-shadow:0 3px 10px rgba(0,0,0,.5)');
+    let h = '';
     for (let i = 0; i < 3; i++) {
-      const x = 12.5 + i * 26.2;
-      h += box(x, 27.5, 23, 23, 'c', `<div style="width:100%;height:100%;border:2px solid #8a5a1c;border-radius:2cqw;background:#ecd29b;color:#3a2210;display:flex;align-items:center;justify-content:center;font-size:5cqw;letter-spacing:.04em">${names[i]}</div>`, 'z-index:1');
-      h += box(x, 27.5, 23, 23, 'hit', `<canvas id="sc${i}" style="width:100%;height:100%;border-radius:2cqw"></canvas>`, 'z-index:2');
+      const x = 13 + i * 25.5, rot = [-2.5, 1.5, -1][i];
+      h += box(x, 29, 22, 19, 'c', `<div style="width:100%;height:100%;border:2.5px solid #5a3510;border-radius:2cqw;background:#ecd29b;color:#3a2210;display:flex;align-items:center;justify-content:center;font-size:5cqw;letter-spacing:.04em;box-shadow:0 4px 10px rgba(0,0,0,.55)">${names[i]}</div>`, `z-index:1;transform:rotate(${rot}deg)`);
+      h += box(x, 29, 22, 19, 'hit', `<canvas id="sc${i}" style="width:100%;height:100%;border-radius:2cqw;border:2.5px solid #5a3510;box-shadow:0 4px 10px rgba(0,0,0,.55)"></canvas>`, `z-index:2;transform:rotate(${rot}deg)`);
     }
     return h;
   },
@@ -390,7 +407,7 @@ MECH[2] = {
 /* M3 カード引き */
 const FAN = [[15, 43, -16], [32.5, 40.5, -8], [50, 39, 0], [67.5, 40.5, 8], [85, 43, 16]];
 MECH[3] = {
-  html: () => FAN.map((f, i) => box(f[0] - 8, f[1] - 11, 16, 22, 'hit', '', 'z-index:2').replace('class="abs', `id="fc${i}" data-i="${i}" class="abs`)).join(''),
+  html: () => FAN.map((f, i) => box(f[0] - 12, f[1] - 9.15, 24, 18.3, 'hit', '', 'z-index:2').replace('class="abs', `id="fc${i}" data-i="${i}" class="abs`)).join(''),
   after: () => {
     const cols = shuffle(COLORS.map((c) => c[0])); const got = [];
     FAN.forEach((f, i) => { $('#fc' + i).onclick = () => {
@@ -404,24 +421,24 @@ MECH[3] = {
   },
 };
 
-/* M4 あみだ */
-const LX = [25, 36.7, 50.7, 63.3, 75], LT = 29, LB = 50.5, LV = [33, 37.2, 41.4, 45.6];
+/* M4 あみだ(横棒の位置は絵に描かれているものと同じ) */
+const LX = [24.8, 37.6, 50.2, 62.9, 75.7], LT = 28.9, LB = 49.9;
+const PAIR_Y = [[0, 32.8], [2, 32.1], [1, 35.5], [3, 34.2], [0, 38.1], [3, 37.4], [2, 39.5], [1, 41.3], [3, 43.1], [0, 44.5], [2, 45.8]].sort((a, b) => a[1] - b[1]);
 MECH[4] = {
-  html: () => LX.map((x, i) => box(x - 5, 24, 10, 31, 'hit', '', 'z-index:2').replace('class="abs', `id="lc${i}" class="abs`)).join('') +
+  html: () => LX.map((x, i) => box(x - 5.5, 26.5, 11, 26, 'hit', '', 'z-index:2').replace('class="abs', `id="lc${i}" class="abs`)).join('') +
     `<svg id="lsvg" class="abs" viewBox="0 0 100 216.7" style="left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:3"></svg>`,
   after: () => {
-    const rungs = []; LV.forEach((y) => { let c = 0; const lv = []; while (c < 4) { if (Math.random() < .5) { lv.push(c); c += 2; } else c++; } rungs.push(lv); });
     const ends = shuffle(AMOUNTS); const got = []; const svg = $('#lsvg'); const Y = (p) => p * 2.1667; let busy = false;
-    const path = (s) => { let c = s; const pts = [[LX[c], LT]]; rungs.forEach((lv, k) => { const y = LV[k]; if (lv.includes(c)) { pts.push([LX[c], y], [LX[c + 1], y]); c++; } else if (lv.includes(c - 1)) { pts.push([LX[c], y], [LX[c - 1], y]); c--; } }); pts.push([LX[c], LB]); return { pts, end: c }; };
+    const path = (s) => { let c = s; const pts = [[LX[c], LT]]; PAIR_Y.forEach(([pr, y]) => { if (c === pr) { pts.push([LX[c], y], [LX[c + 1], y]); c++; } else if (c === pr + 1) { pts.push([LX[c], y], [LX[c - 1], y]); c--; } }); pts.push([LX[c], LB]); return { pts, end: c }; };
     LX.forEach((x, i) => { $('#lc' + i).onclick = async () => {
       if (busy || got.length >= 2 || got.some((g) => g.s === i)) return; busy = true;
       const { pts, end } = path(i), who = got.length;
       const poly = document.createElementNS('http://www.w3.org/2000/svg', 'polyline');
-      poly.setAttribute('fill', 'none'); poly.setAttribute('stroke', who ? '#ffd0d0' : '#fff0a0'); poly.setAttribute('stroke-width', '1.1'); poly.setAttribute('stroke-linecap', 'round'); poly.setAttribute('stroke-linejoin', 'round'); poly.style.filter = 'drop-shadow(0 0 1.5px #ffcc55)';
+      poly.setAttribute('fill', 'none'); poly.setAttribute('stroke', who ? '#d8402f' : '#2f6fd0'); poly.setAttribute('stroke-width', '1.1'); poly.setAttribute('stroke-linecap', 'round'); poly.setAttribute('stroke-linejoin', 'round'); poly.style.filter = 'drop-shadow(0 0 1px #fff3c0)';
       svg.appendChild(poly);
-      for (let k = 1; k <= pts.length; k++) { poly.setAttribute('points', pts.slice(0, k).map((p) => `${p[0]},${Y(p[1])}`).join(' ')); await wait(k === 1 ? 50 : 320); }
+      for (let k = 1; k <= pts.length; k++) { poly.setAttribute('points', pts.slice(0, k).map((p) => `${p[0]},${Y(p[1])}`).join(' ')); await wait(k === 1 ? 50 : 280); }
       const amt = ends[end]; got.push({ s: i, v: amt });
-      const tag = document.createElement('div'); tag.className = 'abs tag pop'; tag.style.cssText = `left:${LX[end]}%;top:${LB + 2 + who * 6.2}%;transform:translateX(-50%);text-align:center;z-index:4;font-size:3.2cqw`; tag.textContent = `${WHO[who]} ${amt}円`; stage.appendChild(tag);
+      const tag = document.createElement('div'); tag.className = 'abs tag pop'; tag.style.cssText = `left:calc(${LX[end]}% - 6.5cqw);width:13cqw;top:${LB + 1.5 + who * 2.5}%;text-align:center;z-index:4;font-size:3cqw;padding:.2% 0;${who ? 'background:#f3c9c2;border-color:#a8362a' : 'background:#cfe0f5;border-color:#2a5aa0'}`; tag.textContent = `${amt}円`; stage.appendChild(tag);
       busy = false;
       if (got.length === 1) $('#tb').textContent = `${WHO[0]}の予算は ${amt}円！\n次は ${WHO[1]} が、別の線をタップしてね`;
       else finishDraw(4, { r: got.map((g) => g.v) });
@@ -432,7 +449,7 @@ MECH[4] = {
 /* M5 サイコロ */
 MECH[5] = {
   html: () => box(18, 26, 66, 30, 'hit', '', 'z-index:2').replace('class="abs', `id="dtap" class="abs`) +
-    box(37, 33, 26, 12, 'c colorcard parch', '?', 'font-size:9cqw;z-index:3;opacity:0;pointer-events:none').replace('class="abs', `id="dnum" class="abs`),
+    box(41.5, 33.5, 17, 7.8, 'c colorcard parch', '?', 'font-size:6.5cqw;z-index:3;opacity:0;pointer-events:none;transition:opacity .5s').replace('class="abs', `id="dnum" class="abs`),
   after: () => {
     let on = false;
     $('#dtap').onclick = async () => {
@@ -442,6 +459,7 @@ MECH[5] = {
       for (let k = 0; k < 14; k++) { num.textContent = 1 + Math.floor(Math.random() * 6); await wait(70 + k * 12); }
       $('#dtap').classList.remove('shake'); num.textContent = n; num.classList.add('pop');
       finishDraw(5, { n, v: POSES[n - 1] });
+      setTimeout(() => { num.style.opacity = 0; }, 1500);
     };
   },
 };
@@ -541,7 +559,7 @@ const ACT = {
   book() { go('book'); },
   goal() { go('goal'); },
   hunt() { go('hunt'); },
-  back(d) { const to = d.to || 'home'; go(to); },
+  back(d) { const to = d.to || 'home'; go(to, d.m ? { m: +d.m } : {}); },
   nextdraw() { if (!S.draw[view.m]) return; S.cur = { m: view.m, ph: view.m === 9 ? 'exp' : 'exp' }; save(); go('exp', { m: view.m }); },
   expgo() {
     const m = view.m;

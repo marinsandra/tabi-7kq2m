@@ -2,9 +2,9 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 html,body{margin:0;height:100%;background:#120a06;overflow:hidden;overscroll-behavior:none;touch-action:manipulation}
 #app{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
-.stage{position:relative;width:min(100vw,calc(100vh*852/1846));aspect-ratio:852/1846;background:#2a160a center/100% 100% no-repeat;container-type:inline-size;overflow:hidden;color:var(--ink);
+.stage{position:relative;width:min(100vw,calc(100vh*852/1846));background:#2a160a center/100% 100% no-repeat;container-type:inline-size;overflow:hidden;color:var(--ink);
  font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP","Hiragino Serif",serif;font-weight:700}
-@supports (height:100dvh){.stage{width:min(100vw,calc(100dvh*852/1846))}}
+
 .abs{position:absolute}
 .c{display:flex;align-items:center;justify-content:center;text-align:center}
 .hit{cursor:pointer}
@@ -45,3 +45,5 @@ canvas{touch-action:none}
 .mahog{background:linear-gradient(#3a1d0c,#22100a);border:3px solid #b98626;border-radius:2.4cqw;box-shadow:0 0 0 2px #5a3510 inset,0 4px 10px rgba(0,0,0,.55);color:#f3d68a;text-shadow:0 1px 3px #000}
 .lbl,.plate,.tbox,.body,.pill{line-break:strict;text-wrap:balance}
 .plate.mahog{font-size:4.2cqw;color:#f3d68a;border-radius:3cqw}
+.pill.ghost{background:none;border:none;box-shadow:none;text-shadow:0 1px 0 rgba(255,235,170,.45)}
+.pill.ghost:active{filter:none;opacity:.7}

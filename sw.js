@@ -1,4 +1,4 @@
-const V = 'tabi-v1';
+const V = 'tabi-v3';
 const FILES = [
   './', 'index.html', 'style.css', 'app.js', 'manifest.webmanifest',
   'assets/bg-home.webp', 'assets/bg-base.webp', 'assets/bg-exp.webp', 'assets/bg-result.webp', 'assets/bg-book.webp', 'assets/bg-goal.webp',
